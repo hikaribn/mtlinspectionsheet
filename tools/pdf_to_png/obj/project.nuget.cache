@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "WX4tcr2y2wY=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\thang\\Desktop\\Flutter\\mtlinspectionsheet\\tools\\pdf_to_png\\pdf_to_png.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\thang\\.nuget\\packages\\docnet.core\\2.6.0\\docnet.core.2.6.0.nupkg.sha512",
+    "C:\\Users\\thang\\.nuget\\packages\\sixlabors.imagesharp\\3.1.11\\sixlabors.imagesharp.3.1.11.nupkg.sha512"
+  ],
+  "logs": []
+}
