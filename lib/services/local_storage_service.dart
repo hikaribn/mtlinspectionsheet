@@ -6,6 +6,7 @@ import '../models/inspection_report.dart';
 
 class LocalStorageService {
   static const _storageKey = 'inspection_reports';
+  static const _maxStoredReportCount = 10;
 
   static Future<List<InspectionReport>> loadReports() async {
     final preferences = await SharedPreferences.getInstance();
@@ -23,8 +24,11 @@ class LocalStorageService {
       }
     }
 
-    reports.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
-    return reports;
+    final latestReports = _latestReports(reports);
+    if (latestReports.length != reports.length) {
+      await _saveReports(latestReports);
+    }
+    return latestReports;
   }
 
   static Future<void> saveReport(InspectionReport report) async {
@@ -58,11 +62,17 @@ class LocalStorageService {
   }
 
   static Future<void> _saveReports(List<InspectionReport> reports) async {
-    reports.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    final reportsToSave = _latestReports(reports);
     final preferences = await SharedPreferences.getInstance();
-    final encodedReports = reports
+    final encodedReports = reportsToSave
         .map((report) => jsonEncode(report.toJson()))
         .toList();
     await preferences.setStringList(_storageKey, encodedReports);
+  }
+
+  static List<InspectionReport> _latestReports(List<InspectionReport> reports) {
+    final sortedReports = [...reports]
+      ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    return sortedReports.take(_maxStoredReportCount).toList();
   }
 }

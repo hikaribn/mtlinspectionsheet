@@ -42,3 +42,8 @@ android {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Required when TextRecognitionScript.japanese is used.
+    implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
+}

@@ -12,6 +12,8 @@ class InspectionReport extends ChangeNotifier {
     DateTime? receivingDate,
     StampInfo? managerStamp,
     StampInfo? inspectorStamp,
+    this.showManagerStamp = true,
+    this.showInspectorStamp = true,
     List<InspectionItem>? items,
     this.note = '',
     DateTime? createdAt,
@@ -32,6 +34,8 @@ class InspectionReport extends ChangeNotifier {
   DateTime receivingDate;
   StampInfo managerStamp;
   StampInfo inspectorStamp;
+  bool showManagerStamp;
+  bool showInspectorStamp;
   List<InspectionItem> items;
   String note;
   DateTime createdAt;
@@ -46,6 +50,8 @@ class InspectionReport extends ChangeNotifier {
     DateTime? receivingDate,
     StampInfo? managerStamp,
     StampInfo? inspectorStamp,
+    bool? showManagerStamp,
+    bool? showInspectorStamp,
     String? note,
     bool notify = false,
   }) {
@@ -55,6 +61,8 @@ class InspectionReport extends ChangeNotifier {
     this.receivingDate = receivingDate ?? this.receivingDate;
     this.managerStamp = managerStamp ?? this.managerStamp;
     this.inspectorStamp = inspectorStamp ?? this.inspectorStamp;
+    this.showManagerStamp = showManagerStamp ?? this.showManagerStamp;
+    this.showInspectorStamp = showInspectorStamp ?? this.showInspectorStamp;
     this.note = note ?? this.note;
     _touch();
     if (notify) {
@@ -112,6 +120,8 @@ class InspectionReport extends ChangeNotifier {
     receivingDate = DateTime.now();
     managerStamp = StampInfo(title: '課長');
     inspectorStamp = StampInfo(title: '検査');
+    showManagerStamp = true;
+    showInspectorStamp = true;
     note = '';
     updatedAt = DateTime.now();
     formRevision++;
@@ -127,6 +137,8 @@ class InspectionReport extends ChangeNotifier {
     receivingDate = report.receivingDate;
     managerStamp = report.managerStamp.copyWith();
     inspectorStamp = report.inspectorStamp.copyWith();
+    showManagerStamp = report.showManagerStamp;
+    showInspectorStamp = report.showInspectorStamp;
     items = report.items.map((item) => item.copy()).toList();
     note = report.note;
     createdAt = report.createdAt;
@@ -143,6 +155,8 @@ class InspectionReport extends ChangeNotifier {
     DateTime? receivingDate,
     StampInfo? managerStamp,
     StampInfo? inspectorStamp,
+    bool? showManagerStamp,
+    bool? showInspectorStamp,
     List<InspectionItem>? items,
     String? note,
     DateTime? createdAt,
@@ -156,6 +170,8 @@ class InspectionReport extends ChangeNotifier {
       receivingDate: receivingDate ?? this.receivingDate,
       managerStamp: managerStamp ?? this.managerStamp.copyWith(),
       inspectorStamp: inspectorStamp ?? this.inspectorStamp.copyWith(),
+      showManagerStamp: showManagerStamp ?? this.showManagerStamp,
+      showInspectorStamp: showInspectorStamp ?? this.showInspectorStamp,
       items: items ?? this.items.map((item) => item.copy()).toList(),
       note: note ?? this.note,
       createdAt: createdAt ?? this.createdAt,
@@ -174,6 +190,8 @@ class InspectionReport extends ChangeNotifier {
       'receivingDate': receivingDate.toIso8601String(),
       'managerStamp': managerStamp.toJson(),
       'inspectorStamp': inspectorStamp.toJson(),
+      'showManagerStamp': showManagerStamp,
+      'showInspectorStamp': showInspectorStamp,
       'items': items.map((item) => item.toJson()).toList(),
       'note': note,
       'createdAt': createdAt.toIso8601String(),
@@ -194,6 +212,8 @@ class InspectionReport extends ChangeNotifier {
       receivingDate: _parseDate(json['receivingDate']),
       managerStamp: _stampFromJson(json['managerStamp'], '課長'),
       inspectorStamp: _stampFromJson(json['inspectorStamp'], '検査'),
+      showManagerStamp: json['showManagerStamp'] as bool? ?? true,
+      showInspectorStamp: json['showInspectorStamp'] as bool? ?? true,
       items:
           itemsJson
               ?.whereType<Map<String, dynamic>>()

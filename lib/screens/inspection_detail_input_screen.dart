@@ -30,9 +30,9 @@ class _InspectionDetailInputScreenState
   final _remarksController = TextEditingController();
 
   List<String> _appearanceResults = List.filled(5, '良');
-  bool _deliveryNoteChecked = true;
-  bool _jisMarkChecked = true;
-  bool _millSheetChecked = true;
+  bool _deliveryNoteChecked = false;
+  bool _jisMarkChecked = false;
+  bool _millSheetChecked = false;
   String _judgment = '合格';
 
   bool get _hasFailedAppearance => _appearanceResults.contains('否');
@@ -144,7 +144,10 @@ class _InspectionDetailInputScreenState
                         _RoundedTextField(
                           controller: _steelLotNumberController,
                           labelText: '製鋼番号',
-                          hintText: '23-1561',
+                          hintText: '23-1561\n23-1540',
+                          keyboardType: TextInputType.multiline,
+                          minLines: 1,
+                          maxLines: 4,
                         ),
                       ],
                     ),
@@ -571,6 +574,8 @@ class _RoundedTextField extends StatelessWidget {
     required this.labelText,
     this.hintText,
     this.keyboardType,
+    this.minLines = 1,
+    this.maxLines = 1,
     this.validator,
   });
 
@@ -578,6 +583,8 @@ class _RoundedTextField extends StatelessWidget {
   final String labelText;
   final String? hintText;
   final TextInputType? keyboardType;
+  final int minLines;
+  final int maxLines;
   final String? Function(String?)? validator;
 
   @override
@@ -585,6 +592,8 @@ class _RoundedTextField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
+      minLines: minLines,
+      maxLines: maxLines,
       validator: validator,
       decoration: _inputDecoration(labelText).copyWith(hintText: hintText),
     );

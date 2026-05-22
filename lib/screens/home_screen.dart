@@ -50,14 +50,6 @@ class HomeScreen extends StatelessWidget {
                               subtitle: '過去に作成した検査表を確認・編集します',
                               onTap: () => _openSavedReports(context),
                             ),
-                            const SizedBox(height: 18),
-                            HomeMenuCard(
-                              icon: Icons.picture_as_pdf_rounded,
-                              title: 'PDF出力済みデータ確認',
-                              subtitle: 'PDF出力済みの検査表を確認します',
-                              iconColor: const Color(0xFFE53935),
-                              onTap: () => _showComingSoon(context),
-                            ),
                             const SizedBox(height: 28),
                             const _ConstructionDecoration(),
                           ],
@@ -84,12 +76,6 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => const SavedReportListScreen()),
     );
-  }
-
-  void _showComingSoon(BuildContext context) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('この機能は後で実装します')));
   }
 }
 

@@ -99,7 +99,7 @@ class PdfService {
             ],
           ),
         ),
-        _overviewInfoRow('物件名', report.projectName),
+        _overviewInfoRow('物件名', report.projectName, bottomBorderWidth: 1.2),
         _overviewInfoRow('納入日', _dateFormat.format(report.receivingDate)),
       ],
     );
@@ -116,27 +116,34 @@ class PdfService {
         pw.TableRow(children: [_stampHeaderCell('課長'), _stampHeaderCell('検査')]),
         pw.TableRow(
           children: [
-            _stampCell(report.managerStamp),
-            _stampCell(report.inspectorStamp),
+            _stampCell(report.managerStamp, show: report.showManagerStamp),
+            _stampCell(report.inspectorStamp, show: report.showInspectorStamp),
           ],
         ),
       ],
     );
   }
 
-  static pw.Widget _overviewInfoRow(String label, String value) {
+  static pw.Widget _overviewInfoRow(
+    String label,
+    String value, {
+    double bottomBorderWidth = 0.8,
+  }) {
     return pw.Container(
       height: 28,
-      decoration: const pw.BoxDecoration(
-        border: pw.Border(bottom: pw.BorderSide(width: 0.8)),
-      ),
       child: pw.Row(
         children: [
-          _overviewLabelCell(label, width: 58, showTopBorder: false),
+          _overviewLabelCell(
+            label,
+            width: 58,
+            showTopBorder: false,
+            bottomBorderWidth: bottomBorderWidth,
+          ),
           pw.Expanded(
             child: _overviewValueCell(
               value.isEmpty ? ' ' : value,
               showTopBorder: false,
+              bottomBorderWidth: bottomBorderWidth,
             ),
           ),
         ],
@@ -148,6 +155,7 @@ class PdfService {
     String text, {
     double? width,
     bool showTopBorder = true,
+    double bottomBorderWidth = 0,
   }) {
     return pw.Container(
       width: width,
@@ -159,6 +167,9 @@ class PdfService {
           left: const pw.BorderSide(color: PdfColors.black, width: 0.8),
           top: showTopBorder
               ? const pw.BorderSide(color: PdfColors.black, width: 0.8)
+              : pw.BorderSide.none,
+          bottom: bottomBorderWidth > 0
+              ? pw.BorderSide(color: PdfColors.black, width: bottomBorderWidth)
               : pw.BorderSide.none,
         ),
       ),
@@ -173,6 +184,7 @@ class PdfService {
     String text, {
     double? width,
     bool showTopBorder = true,
+    double bottomBorderWidth = 0,
   }) {
     return pw.Container(
       width: width,
@@ -184,6 +196,9 @@ class PdfService {
           left: const pw.BorderSide(color: PdfColors.black, width: 0.8),
           top: showTopBorder
               ? const pw.BorderSide(color: PdfColors.black, width: 0.8)
+              : pw.BorderSide.none,
+          bottom: bottomBorderWidth > 0
+              ? pw.BorderSide(color: PdfColors.black, width: bottomBorderWidth)
               : pw.BorderSide.none,
         ),
       ),
@@ -203,11 +218,11 @@ class PdfService {
     );
   }
 
-  static pw.Widget _stampCell(StampInfo stamp) {
+  static pw.Widget _stampCell(StampInfo stamp, {required bool show}) {
     return pw.Container(
       height: 68,
       alignment: pw.Alignment.center,
-      child: _stamp(stamp),
+      child: show ? _stamp(stamp) : pw.SizedBox(),
     );
   }
 
@@ -331,7 +346,7 @@ class PdfService {
           item.millSheetChecked ? '✓' : 'なし',
           align: pw.TextAlign.center,
         ),
-        _blockCell(item.steelLotNumber),
+        _blockCell(_normalizeMultilineText(item.steelLotNumber)),
         _widgetCell(
           _judgmentStamp(item.judgment),
           minHeight: _itemRowHeight,
@@ -498,6 +513,10 @@ class PdfService {
       minHeight: minHeight,
       align: align,
     );
+  }
+
+  static String _normalizeMultilineText(String text) {
+    return text.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
   }
 
   static pw.Widget _textCell(

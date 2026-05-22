@@ -16,7 +16,7 @@ void main() {
     expect(find.text('ホーム'), findsOneWidget);
     expect(find.text('新しい検査表を作成'), findsOneWidget);
     expect(find.text('過去データ一覧'), findsOneWidget);
-    expect(find.text('PDF出力済みデータ確認'), findsOneWidget);
+    expect(find.text('PDF出力済みデータ確認'), findsNothing);
 
     await tester.tap(find.text('新しい検査表を作成'));
     await tester.pumpAndSettle();

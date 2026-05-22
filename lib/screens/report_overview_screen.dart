@@ -32,6 +32,8 @@ class _ReportOverviewScreenState extends State<ReportOverviewScreen> {
 
   DateTime _deliveryDate = DateTime.now();
   DateTime _receivingDate = DateTime.now();
+  bool _showManagerStamp = true;
+  bool _showInspectorStamp = true;
 
   @override
   void initState() {
@@ -48,6 +50,8 @@ class _ReportOverviewScreenState extends State<ReportOverviewScreen> {
       _inspectorUpperController.text = report.inspectorStamp.upperText;
       _inspectorCenterController.text = report.inspectorStamp.centerText;
       _inspectorLowerController.text = report.inspectorStamp.lowerText;
+      _showManagerStamp = report.showManagerStamp;
+      _showInspectorStamp = report.showInspectorStamp;
     } else {
       final stampDate = DateFormat('yy.MM.dd').format(DateTime.now());
       _managerCenterController.text = stampDate;
@@ -141,6 +145,14 @@ class _ReportOverviewScreenState extends State<ReportOverviewScreen> {
                   title: '課長スタンプ',
                   icon: Icons.verified_rounded,
                   children: [
+                    _StampVisibilityCheckbox(
+                      title: 'PDFに課長スタンプを表示',
+                      value: _showManagerStamp,
+                      onChanged: (value) {
+                        setState(() => _showManagerStamp = value ?? true);
+                      },
+                    ),
+                    const SizedBox(height: 14),
                     _RoundedTextField(
                       controller: _managerUpperController,
                       labelText: '上段文字',
@@ -162,6 +174,14 @@ class _ReportOverviewScreenState extends State<ReportOverviewScreen> {
                   title: '検査スタンプ',
                   icon: Icons.fact_check_rounded,
                   children: [
+                    _StampVisibilityCheckbox(
+                      title: 'PDFに検査スタンプを表示',
+                      value: _showInspectorStamp,
+                      onChanged: (value) {
+                        setState(() => _showInspectorStamp = value ?? true);
+                      },
+                    ),
+                    const SizedBox(height: 14),
                     _RoundedTextField(
                       controller: _inspectorUpperController,
                       labelText: '上段文字',
@@ -249,6 +269,8 @@ class _ReportOverviewScreenState extends State<ReportOverviewScreen> {
         centerText: _inspectorCenterController.text.trim(),
         lowerText: _inspectorLowerController.text.trim(),
       ),
+      showManagerStamp: _showManagerStamp,
+      showInspectorStamp: _showInspectorStamp,
       items:
           existingReport?.items.map((item) => item.copy()).toList() ?? const [],
       note: existingReport?.note ?? '',
@@ -287,6 +309,38 @@ class _ReportOverviewScreenState extends State<ReportOverviewScreen> {
 
   void _goHome() {
     Navigator.of(context).popUntil((route) => route.isFirst);
+  }
+}
+
+class _StampVisibilityCheckbox extends StatelessWidget {
+  const _StampVisibilityCheckbox({
+    required this.title,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String title;
+  final bool value;
+  final ValueChanged<bool?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FBFF),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFDCEBFA)),
+      ),
+      child: CheckboxListTile(
+        value: value,
+        onChanged: onChanged,
+        title: Text(title),
+        activeColor: const Color(0xFF1264C8),
+        controlAffinity: ListTileControlAffinity.leading,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+    );
   }
 }
 
